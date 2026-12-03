@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofsheet admin guide</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Proofsheet for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html">User guide</a><a href="admin-guide.html" aria-current="page">Admin guide</a><a href="security-privacy.html">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Admin guide</h1>
+  <p class="lead">Installing, licensing and managing Proofsheet on a Jira Cloud site.</p>
+
+  <h2 id="install">Install</h2>
+  <ol>
+    <li>In Jira, go to <strong>Apps &rarr; Explore more apps</strong> and search for Proofsheet, or open the Marketplace listing.</li>
+    <li>Choose <strong>Try it free</strong> (or <strong>Get app</strong>) and confirm the permissions listed below.</li>
+    <li>Nothing needs configuring. The menu entries appear for everyone straight away.</li>
+  </ol>
+  <p>Proofsheet is a Forge app: it runs on Atlassian's infrastructure. There is no server to connect, no API token to create and no firewall rule to add.</p>
+
+  <h2 id="permissions">Permissions Proofsheet asks for</h2>
+  <table>
+    <tr><th>Permission (scope)</th><th>Why</th></tr>
+    <tr><td><code>read:jira-work</code></td><td>Read work items, their fields, comments and attachments, the list of fields, and the current user's own permissions. Everything is read as the person using Proofsheet.</td></tr>
+    <tr><td><code>read:board-scope.admin:jira-software</code> and <code>read:project:jira</code></td><td>Read a board's settings (which statuses belong to which column, and the board's filter) so a board or a single column can be printed. Read only.</td></tr>
+    <tr><td><code>storage:app</code></td><td>Keep shared templates in the app's own storage on your site.</td></tr>
+  </table>
+  <p>Proofsheet asks for no write permission. It cannot create, change or delete anything in Jira.</p>
+  <p>It declares no external network access: the app cannot send data to, or load anything from, a host outside Atlassian. What people print or download with it (paper, PDF, CSV, HTML files) is then outside Jira and theirs to handle.</p>
+
+  <h2 id="who">Who can do what</h2>
+  <table>
+    <tr><th>Action</th><th>Who</th></tr>
+    <tr><td>Print and export</td><td>Anyone who can use Jira. They get only the work items Jira lets them see.</td></tr>
+    <tr><td>Save a template for themselves</td><td>Anyone. It is kept in their browser.</td></tr>
+    <tr><td>Save or delete a template for a space</td><td>People with the <em>Administer projects</em> permission in that space</td></tr>
+    <tr><td>See a space's templates</td><td>People with the <em>Browse projects</em> permission in that space</td></tr>
+    <tr><td>Save or delete a site-wide template</td><td>People with the <em>Administer Jira</em> global permission</td></tr>
+  </table>
+  <p>These checks are made on the server side against Jira, for the signed-in person, every time.</p>
+
+  <h2 id="templates">Rolling out a house style</h2>
+  <ol>
+    <li>As a Jira admin, open Proofsheet from <strong>Apps &rarr; Proofsheet</strong>.</li>
+    <li>Pick a layout, paper size and fields. Add your logo under <strong>Logo</strong> (PNG or JPEG, up to 150 KB) and a document title.</li>
+    <li>Choose <strong>Save as template...</strong> and <strong>Everyone on this site</strong>.</li>
+  </ol>
+  <p>The template then appears under <em>Whole site</em> in everyone's template list. Up to 50 site templates and 50 templates per space can be stored.</p>
+
+  <h2 id="licence">Licensing and trial</h2>
+  <ul>
+    <li>Proofsheet is paid through Atlassian, per Jira user, like the rest of your Marketplace apps. It starts with Atlassian's standard free trial.</li>
+    <li>During the trial everything is unlocked. A banner shows that the trial is running.</li>
+    <li>If the trial ends or the subscription lapses, Proofsheet keeps working in a limited way instead of locking people out: it loads, prints and exports up to 3 work items at a time (only those three are requested from Jira), and saving templates is switched off. Saved templates are kept, can still be used, and can be changed again as soon as the licence is active.</li>
+    <li>Subscribe or cancel under <strong>Apps &rarr; Manage apps</strong>, or in admin.atlassian.com under billing.</li>
+  </ul>
+
+  <h2 id="limits">Limits</h2>
+  <table>
+    <tr><th>Limit</th><th>Value</th><th>Why</th></tr>
+    <tr><td>Work items per job</td><td>2,000</td><td>Keeps the browser responsive and stays well inside Jira's API rate limits</td></tr>
+    <tr><td>Inline images per job</td><td>40, each up to 3 MB</td><td>Forge response size limits</td></tr>
+    <tr><td>Logo size</td><td>150 KB</td><td>Forge storage value size</td></tr>
+    <tr><td>Templates</td><td>50 per space, 50 per site, 50 personal</td><td>Keeps the list usable</td></tr>
+  </table>
+  <p>Jira limits how fast apps may call its API. If Jira asks Proofsheet to slow down, Proofsheet waits the time Jira asks for and tries again, up to four times, then tells the user to try again in a minute.</p>
+
+  <h2 id="trouble">Troubleshooting</h2>
+  <table>
+    <tr><th>What you see</th><th>What to do</th></tr>
+    <tr><td>"Add a filter to the search..."</td><td>The JQL only has <code>ORDER BY</code>. Add a condition such as <code>project = ABC</code>.</td></tr>
+    <tr><td>"Jira could not run this search: ..."</td><td>The text after the colon is Jira's own explanation, usually a typo in a field or value name.</td></tr>
+    <tr><td>"You do not have permission to view this in Jira."</td><td>The person cannot see that space, filter or board in Jira itself.</td></tr>
+    <tr><td>"The board settings could not be read..."</td><td>Proofsheet could not read the board's column settings, so it loaded the open work items of the space instead. Use the space page with a JQL search to print exactly what you need.</td></tr>
+    <tr><td>Nothing happens on <strong>Print</strong></td><td>Use <strong>Download HTML</strong>, open the file and print from there. Some browser settings block print dialogs opened from embedded apps.</td></tr>
+    <tr><td>Colours are missing on paper</td><td>Turn on "Background graphics" in the print dialog.</td></tr>
+    <tr><td>Cards are cut off at the page edge</td><td>Set the print dialog's paper size to the one chosen in Proofsheet, scale 100%, margins Default.</td></tr>
+    <tr><td>"Only me" is missing when saving a template</td><td>The browser blocks storage for embedded apps. Save the template for the space or the site instead.</td></tr>
+    <tr><td>Jira asks the person to allow access for Proofsheet</td><td>This is Atlassian's consent prompt. A person may see it the first time they use Proofsheet, because the app checks that person's own Jira permissions for shared templates. After they allow it, Proofsheet starts again.</td></tr>
+    <tr><td>"Shared templates could not be loaded..."</td><td>Proofsheet could not get the list of space and site templates. Built-in templates and templates saved in the browser still work. Reload the page; if Jira shows a prompt to allow access, allow it.</td></tr>
+    <tr><td>"The logo of this template could not be loaded..."</td><td>The template is in use without its logo. Reload and pick the template again. Do not save over the template while the message is showing, or it is saved without the logo.</td></tr>
+    <tr><td>"That column has no statuses mapped to it..."</td><td>The board column has no status assigned in the board settings, so nothing can ever be in it. Choose another column, or map a status to it in Jira.</td></tr>
+    <tr><td>"Jira stopped returning new work items..."</td><td>Jira kept answering without sending anything new, so Proofsheet stopped asking. The list may be incomplete. Try again, or narrow the search.</td></tr>
+    <tr><td>A CSV file opens in Excel with everything in one column</td><td>Excel is using a different list separator. In the side panel under <strong>CSV export</strong>, choose the other separator and download again. See the user guide.</td></tr>
+  </table>
+
+  <h2 id="uninstall">Uninstalling</h2>
+  <p>Uninstall under <strong>Apps &rarr; Manage apps</strong>. Atlassian deletes the app's storage (the shared templates) according to its Forge data retention rules. Personal templates are in each person's browser. The simplest way to remove them is to delete them in Proofsheet before uninstalling (pick the template, then <strong>Delete</strong>). They are not stored under your Jira address: Proofsheet runs in a frame that Atlassian serves from a separate address, and the browser keeps the templates under that address. Clearing site data for your Jira address alone therefore does not remove them; clearing all site data in the browser does, or removing the entry for the app's frame address in the browser's site-data settings. Nothing else exists to clean up: Proofsheet keeps no copy of your work items.</p>
+
+  <h2 id="moving">Moving from an older Connect-based print app</h2>
+  <p>Atlassian ends support for Connect apps on Jira Cloud on 31 January 2027. If your current print app is built on Connect and has no Forge version, plan the switch before then.</p>
+  <ol>
+    <li>Install Proofsheet next to the old app. They do not interfere with each other.</li>
+    <li>For each layout your teams use, set up the nearest Proofsheet template and save it for the space or the site.</li>
+    <li>Tell teams where the new menu entry is, and remove the old app when nobody needs it.</li>
+  </ol>
+  <p>Proofsheet cannot import another app's templates: each app keeps them in its own format. Recreating a template takes a couple of minutes.</p>
+</div></main>
+<footer><div class="wrap">Proofsheet documentation, version 1.0.</div></footer>
+</body>
+</html>

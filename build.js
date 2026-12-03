@@ -39,6 +39,7 @@ ${body}
 
 const apps = [
   { slug: 'tallywise', name: 'Tallywise', what: 'Team points, badges and leaderboards for finished work, with an assistant that answers questions about them.', privacy: path.join(__dirname, '..', 'trophies', 'listing', 'PRIVACY-published.md'), docs: path.join(__dirname, '..', 'trophies', 'docs') },
+  { slug: 'proofsheet', name: 'Proofsheet', what: 'Print work items as board cards, detail sheets and lists; save as PDF or export CSV and HTML.', privacy: path.join(__dirname, '..', 'print-issues', 'listing', 'PRIVACY-published.md'), docs: path.join(__dirname, '..', 'print-issues', 'docs') },
 ];
 // Copy each product's own help pages (index, guides, security statement) next to its privacy policy.
 for (const a of apps) {

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofsheet user guide</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Proofsheet for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html" aria-current="page">User guide</a><a href="admin-guide.html">Admin guide</a><a href="security-privacy.html">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>User guide</h1>
+  <p class="lead">How to print and export work items with Proofsheet.</p>
+
+  <h2 id="open">Where to open Proofsheet</h2>
+  <table>
+    <tr><th>You want to print</th><th>Open Proofsheet from</th><th>What it loads</th></tr>
+    <tr><td>One work item</td><td>The work item's actions menu (<strong>...</strong>) &rarr; <strong>Print or export (Proofsheet)</strong></td><td>That work item, as a detail sheet</td></tr>
+    <tr><td>A selection, or a whole search or filter</td><td>The work item navigator (search page) &rarr; Apps menu &rarr; <strong>Print or export (Proofsheet)</strong></td><td>The work items you ticked. If none are ticked, every result of the current search.</td></tr>
+    <tr><td>A sprint</td><td>Backlog &rarr; the sprint's menu (<strong>...</strong>) &rarr; <strong>Print sprint (Proofsheet)</strong></td><td>Everything in that sprint, in rank order, as cards</td></tr>
+    <tr><td>A board, or one column</td><td>Board &rarr; menu (<strong>...</strong>) &rarr; <strong>Print board (Proofsheet)</strong></td><td>What the board shows. Use <strong>Column</strong> to narrow it to one column.</td></tr>
+    <tr><td>The backlog</td><td>Backlog &rarr; menu (<strong>...</strong>) &rarr; <strong>Print backlog (Proofsheet)</strong></td><td>Work items not yet in a sprint (Scrum) or in the first column (Kanban)</td></tr>
+    <tr><td>Anything in a space</td><td>The space's navigation &rarr; <strong>Proofsheet</strong></td><td>Open work items of the space. You can edit the search.</td></tr>
+    <tr><td>Anything at all</td><td>Apps &rarr; <strong>Proofsheet</strong></td><td>Your open work items. You can edit the search.</td></tr>
+  </table>
+  <p>You only ever see work items that you are allowed to see in Jira. Proofsheet reads them as you.</p>
+
+  <h2 id="search">Changing the search</h2>
+  <p>On the space page and the Apps page, the <strong>Search (JQL)</strong> box holds the search. Edit it and choose <strong>Load work items</strong>.</p>
+  <ul>
+    <li>The search needs a filter. <code>project = ABC ORDER BY Rank</code> works; <code>ORDER BY Rank</code> on its own does not, because Jira does not run searches without a filter.</li>
+    <li>To print a saved filter, use <code>filter = 12345</code> or <code>filter = "My filter name"</code>.</li>
+    <li>To print the active sprint of a space: <code>project = ABC AND sprint in openSprints() ORDER BY Rank</code>.</li>
+  </ul>
+  <p>Proofsheet loads up to 2,000 work items per job and shows a progress bar while it does. If the search has more, it prints the first 2,000 and tells you; narrow the search to print the rest.</p>
+
+  <h2 id="layouts">Layouts</h2>
+  <h3>Detail sheets</h3>
+  <p>One full sheet per work item: key, type, status, summary, the fields you choose, the description, and optionally comments, subtasks, linked work items and the attachments list. A QR code in the corner opens the work item in Jira.</p>
+  <p>Rich text is kept: headings, bulleted and numbered lists, tables (the header row repeats on every page), code blocks, panels, quotes, task lists, mentions, dates, status lozenges and emoji.</p>
+  <h3>Compact list</h3>
+  <p>A table with one row per work item, for stand-ups, reviews and audits. The column headings repeat on every page and a row is never cut in half.</p>
+  <h3>Cards</h3>
+  <p>Cards for a physical board, 1, 2, 4, 6 or 8 to a page. Each card shows the key, the summary, the estimate (story points, or the original time estimate), the assignee, the parent, and a QR code back to the work item. The colour band on the left comes from the parent (epic) colour, so cards from the same epic are easy to group. Dashed cutting guides show where to cut. A card is never split across two pages.</p>
+  <p>The text grows with the card: two cards per page can be read across a room, eight per page fit a small board.</p>
+
+  <h2 id="templates">Templates</h2>
+  <p>A template remembers the layout, paper size, orientation, cards per page, text size, fields, sections and logo.</p>
+  <table>
+    <tr><th>Built-in template</th><th>Use it for</th></tr>
+    <tr><td>Detail sheet</td><td>A full printout of one or more work items</td></tr>
+    <tr><td>Detail sheet with comments</td><td>Handovers and audits that need the discussion as well</td></tr>
+    <tr><td>Stand-up list</td><td>Who has what, on one or two pages</td></tr>
+    <tr><td>Audit table</td><td>A landscape table with dates and people</td></tr>
+    <tr><td>Board cards, 6 per page</td><td>Sprint cards for a wall board</td></tr>
+    <tr><td>Planning cards, 2 per page</td><td>Large cards for planning walls</td></tr>
+    <tr><td>Index cards</td><td>One card per 4 x 6 inch index card</td></tr>
+  </table>
+  <h3>Saving your own</h3>
+  <ol>
+    <li>Set everything the way you want it.</li>
+    <li>Choose <strong>Save as template...</strong>, give it a name, and choose who can use it.</li>
+  </ol>
+  <table>
+    <tr><th>Who can use it</th><th>Where it is kept</th><th>Who can save or delete</th></tr>
+    <tr><td>Only me</td><td>In your browser. It stays on this browser and this computer.</td><td>You</td></tr>
+    <tr><td>Everyone in this space</td><td>In Proofsheet's storage on your Jira site</td><td>Admins of the space</td></tr>
+    <tr><td>Everyone on this site</td><td>In Proofsheet's storage on your Jira site</td><td>Jira admins</td></tr>
+  </table>
+  <p>To change a saved template, select it, change the settings, and save it again under the same name and audience.</p>
+
+  <h2 id="fields">Choosing fields</h2>
+  <p>Tick fields in the <strong>Fields</strong> list. Use the box above it to find a custom field by name. Fields appear in the order you tick them. Empty fields are left out of detail sheets.</p>
+
+  <h2 id="paper">Paper</h2>
+  <p>A4, US Letter, A5, and 4 x 6 and 3 x 5 inch index cards, portrait or landscape. If cards would be too small to read on the chosen paper, Proofsheet says so: choose fewer cards per page.</p>
+
+  <h2 id="print">Printing and saving as PDF</h2>
+  <ol>
+    <li>Choose <strong>Print</strong>. Your browser's print dialog opens with only the document in it.</li>
+    <li>For a PDF, choose <strong>Save as PDF</strong> (Chrome, Edge) or <strong>Save to PDF</strong> (Firefox, Safari) as the printer.</li>
+    <li>Set the paper size to the one you chose in Proofsheet. Leave margins on <strong>Default</strong>.</li>
+    <li>Turn the browser's own <strong>Headers and footers</strong> off.</li>
+    <li>Turn <strong>Background graphics</strong> on, so status colours and colour bands print.</li>
+  </ol>
+  <div class="note">Page numbers ("Page 2 of 7"), the title and the date in the page margins are drawn by the browser from CSS page-margin rules, on detail sheets and compact lists when "Header and footer with page numbers" is on. Cards, and sheets on index-card paper, have no page numbers. This was verified in Microsoft Edge 158 on a local test page, not yet in a print made from inside Jira; current Chrome uses the same engine. Browsers that do not support these rules simply leave the margins empty: there, turn on the browser's own header and footer option if you need page numbers.</div>
+  <p>The PDF is made by your own browser. Nothing is uploaded to a conversion service.</p>
+  <h3>If the print dialog does not open</h3>
+  <p>Choose <strong>Download HTML</strong>, open the downloaded file, and print it from there with <kbd>Ctrl</kbd>+<kbd>P</kbd> (Windows, Linux) or <kbd>Cmd</kbd>+<kbd>P</kbd> (Mac).</p>
+
+  <h2 id="export">Exporting</h2>
+  <h3>CSV</h3>
+  <p><strong>Download CSV</strong> gives one row per work item with the key, the summary, the fields you ticked, the description as plain text (in the detail layout, when the description is switched on) and a link. The file is UTF-8 with a byte order mark, so accented letters survive in spreadsheet programs.</p>
+  <p><strong>Separator.</strong> Under <em>CSV export</em> in the side panel you choose the separator: <em>Comma</em> (the standard, and the default) or <em>Semicolon</em>. Excel splits a CSV file on the list separator of the computer's regional settings, which is a semicolon in much of Europe. If Excel shows every row in a single column, choose the other separator and download again. Your choice is remembered in this browser.</p>
+  <p><strong>The "sep=" line.</strong> The option <em>Add a "sep=" first line for Excel</em> writes <code>sep=;</code> or <code>sep=,</code> as the first line of the file. Excel then uses that separator whatever its regional settings. It is off by default, for two reasons: every other program (Google Sheets, Numbers, scripts, Excel's own "Get data" import) reads that line as a row of data, and Excel may stop recognising the file as UTF-8 when the line is present, which damages accented letters. Switch it on only for files that will be opened by double-clicking in Excel.</p>
+  <p><strong>Formulas.</strong> A spreadsheet treats a cell that starts with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> as a formula. Proofsheet puts an apostrophe in front of such a character at the start of a cell, and also after a comma, semicolon, tab or line break inside a cell, because a spreadsheet using a different separator would start a new cell there. So a summary such as <code>Refund; -5 EUR</code> is exported as <code>Refund; '-5 EUR</code>, and a value of <code>-5</code> as <code>'-5</code>. That is deliberate: text from a work item must never run as a formula.</p>
+  <h3>HTML</h3>
+  <p><strong>Download HTML</strong> gives a single file that looks exactly like the preview. It contains no scripts and loads nothing from the internet, so it can be archived, emailed or attached to a work item and will look the same years later.</p>
+
+  <h2 id="images">Images in descriptions</h2>
+  <p>By default an image in a description prints as a labelled box, for example <em>[Attachment: screenshot.png]</em>, and the file appears in the attachments list.</p>
+  <p>Switch on <strong>Images from attachments (inline)</strong> to print the pictures themselves. Proofsheet can place a picture when the image in the text has the same file name as exactly one image attachment of the work item (PNG, JPEG, GIF or WebP, up to 3 MB, up to 40 pictures per job). Anything else stays a labelled box. Images hosted on other websites are never loaded; their address is printed instead.</p>
+
+  <h2 id="faq">Questions</h2>
+  <h3>Why do I see fewer work items than a colleague?</h3>
+  <p>Proofsheet shows what you can see in Jira. Space permissions and work item security levels apply.</p>
+  <h3>Why is the story points badge empty?</h3>
+  <p>The work item has no estimate, or your site uses a field Proofsheet did not recognise. Add that field from the <strong>Fields</strong> list; it is then printed on the card.</p>
+  <h3>Can I change the order?</h3>
+  <p>Yes, with the search: end the JQL with <code>ORDER BY Rank</code>, <code>ORDER BY priority DESC</code> and so on. Sprints and boards print in rank order. A selection prints in the order Jira hands the selected work items to Proofsheet.</p>
+  <h3>The QR code does not scan.</h3>
+  <p>Print at 100% scale and turn "Background graphics" on. Very small cards (8 per page on A5) leave little room for the code; use fewer cards per page.</p>
+</div></main>
+<footer><div class="wrap">Proofsheet documentation, version 1.0.</div></footer>
+</body>
+</html>

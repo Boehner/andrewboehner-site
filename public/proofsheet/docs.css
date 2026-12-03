@@ -1,0 +1,30 @@
+:root { --ink: #172b4d; --muted: #5e6c84; --line: #d5d9df; --brand: #1f3a5f; --accent: #f2a33a; --soft: #f4f5f7; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: #fff; }
+header.top { background: var(--brand); color: #fff; padding: 20px 24px; }
+header.top .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+header.top img { width: 36px; height: 36px; }
+header.top .name { font-size: 20px; font-weight: 700; margin-right: auto; }
+header.top nav a { color: #dbe4f0; text-decoration: none; margin-left: 18px; font-size: 15px; }
+header.top nav a:hover, header.top nav a[aria-current] { color: #fff; text-decoration: underline; }
+.wrap { max-width: 860px; margin: 0 auto; }
+main { padding: 32px 24px 64px; }
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 40px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 17px; margin: 24px 0 4px; }
+p.lead { font-size: 18px; color: var(--muted); margin-top: 0; }
+a { color: #0c66e4; }
+code, kbd { font-family: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace; font-size: 0.9em; background: var(--soft); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+pre { background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; overflow-x: auto; }
+pre code { border: 0; padding: 0; background: none; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); }
+.note { border-left: 4px solid var(--accent); background: #fff8ec; padding: 10px 14px; margin: 16px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.cards a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 16px; text-decoration: none; color: inherit; }
+.cards a:hover { border-color: var(--brand); }
+.cards strong { display: block; font-size: 17px; color: var(--brand); }
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 16px 24px; }
+img.shot { max-width: 100%; border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; }
+@media print { header.top nav { display: none; } h2 { break-after: avoid; } }

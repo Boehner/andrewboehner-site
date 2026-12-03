@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofsheet security and privacy statement</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Proofsheet for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html">User guide</a><a href="admin-guide.html">Admin guide</a><a href="security-privacy.html" aria-current="page">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+  <h1>Security and privacy statement</h1>
+  <p class="lead">What Proofsheet does with your data, written from the code of version 1.0. Every statement here can be checked from outside: in Jira's app permissions screen, in your browser's network tab, or by asking the vendor.</p>
+  <div class="note">This statement describes the software. The legal terms are in the privacy policy and the end user licence agreement, which the vendor publishes separately.</div>
+
+  <h2>Summary</h2>
+  <ul>
+    <li>Proofsheet runs entirely on Atlassian Forge. The vendor operates no server, and the app uses no external servers.</li>
+    <li>Your work items are read by your own browser, as you, and turned into a document in your browser. They are not stored by Proofsheet and not sent to the vendor or anyone else.</li>
+    <li>Anything you print or download with Proofsheet is then outside Jira, and yours to handle.</li>
+    <li>The only thing Proofsheet stores is shared print templates, in Forge storage on your site.</li>
+    <li>Proofsheet stores no personal data: no names, no email addresses, no account IDs.</li>
+    <li>Proofsheet has no analytics, no tracking and no third-party services.</li>
+    <li>Proofsheet cannot change anything in Jira. It asks for read permissions only.</li>
+  </ul>
+
+  <h2>Architecture</h2>
+  <table>
+    <tr><th>Part</th><th>Runs</th><th>Does</th></tr>
+    <tr><td>Front end</td><td>In your browser, inside a sandboxed frame served by Atlassian</td><td>Reads work items from the Jira REST API through the Forge bridge, renders the document, opens the print dialog, builds CSV and HTML downloads</td></tr>
+    <tr><td>Back end</td><td>One Atlassian Forge function, Node.js 22</td><td>Stores and returns shared templates, reports the licence state, and returns an image attachment when inline images are switched on</td></tr>
+    <tr><td>Storage</td><td>Forge Key-Value Storage, in Atlassian's cloud, separated per installation</td><td>Holds shared templates</td></tr>
+  </table>
+
+  <h2>Data Proofsheet reads</h2>
+  <table>
+    <tr><th>Data</th><th>Jira API</th><th>Read by</th><th>Kept?</th></tr>
+    <tr><td>Work items matching your search, and only the fields the chosen template needs. On a site without an active licence, only the first three.</td><td><code>POST /rest/api/3/search/jql</code>, <code>/rest/api/3/search/approximate-count</code></td><td>Browser, as you</td><td>In memory until you close the dialog or page</td></tr>
+    <tr><td>Remaining comments of a work item (only when comments are printed)</td><td><code>GET /rest/api/3/issue/{id}/comment</code></td><td>Browser, as you</td><td>In memory</td></tr>
+    <tr><td>Field names and types</td><td><code>GET /rest/api/3/field</code></td><td>Browser, as you</td><td>In memory</td></tr>
+    <tr><td>Board columns and filter (only when opened from a board or backlog)</td><td><code>GET /rest/agile/1.0/board/{id}/configuration</code></td><td>Browser, as you</td><td>In memory</td></tr>
+    <tr><td>Your own permissions (admin of the site or the space?)</td><td><code>GET /rest/api/3/mypermissions</code></td><td>Back end, as you</td><td>No</td></tr>
+    <tr><td>An image attachment (only when "Images from attachments" is switched on)</td><td><code>GET /rest/api/3/attachment/content/{id}</code></td><td>Back end, as you; passed straight to your browser</td><td>No</td></tr>
+  </table>
+  <p>Every request is made as the signed-in person, both from the browser and from the back end. Proofsheet never acts with app-level privileges, so Jira's own permission checks, including work item security levels, decide what is returned. Because the back end acts for you, Jira may ask you once to allow Proofsheet to do so; that prompt is Atlassian's.</p>
+
+  <h2>Data Proofsheet stores</h2>
+  <table>
+    <tr><th>What</th><th>Where</th><th>Contents</th></tr>
+    <tr><td>Shared templates (for a space or the site)</td><td>Forge Key-Value Storage</td><td>Name, description, layout, paper, orientation, cards per page, text size, document title, list of field IDs, section switches, optional logo image, the space ID for space templates, created and updated times</td></tr>
+    <tr><td>Personal templates, and your choice of CSV separator</td><td>Your browser's local storage, under the address of the app's frame</td><td>The same template settings. They never leave your browser.</td></tr>
+  </table>
+  <p>Nothing else is stored. In particular Proofsheet does not store work item content, user names, email addresses or Atlassian account IDs, and it writes no work item content to logs. The only log line the back end can write is the message of an unexpected error.</p>
+  <p>A template name, title or logo is whatever the person saving it typed or uploaded. Do not put personal data in template names.</p>
+
+  <h2>Where your data goes</h2>
+  <p>The app sends nothing outside Atlassian. Its manifest, which Atlassian enforces, declares no external hosts and no remote back end, and the vendor's build refuses to produce a version that declares either. Specifically:</p>
+  <ul>
+    <li>PDFs are produced by your browser's own print function. There is no PDF service.</li>
+    <li>QR codes are drawn in the browser. No QR service is called.</li>
+    <li>Fonts are the ones installed on your device. No web fonts are loaded.</li>
+    <li>Images hosted on other websites that appear in a description are not loaded; their address is printed as text.</li>
+    <li>There is no analytics, telemetry or error reporting to the vendor.</li>
+  </ul>
+  <p><strong>What you print or download does leave Jira, because that is what printing and exporting are.</strong> Paper, PDF, CSV and HTML files contain the work item data you chose, and from then on Jira's permissions no longer protect them. They are yours: handle them according to your own rules. The QR code on a sheet or card contains the address of the work item in your Jira site, nothing else; who can open that address is decided by Jira, as for any link to a work item. The downloaded HTML file carries a content security policy that forbids scripts and network requests.</p>
+
+  <h2>Permissions</h2>
+  <table>
+    <tr><th>Scope</th><th>Used for</th></tr>
+    <tr><td><code>read:jira-work</code></td><td>The read calls listed above</td></tr>
+    <tr><td><code>read:board-scope.admin:jira-software</code>, <code>read:project:jira</code></td><td>The board configuration call only</td></tr>
+    <tr><td><code>storage:app</code></td><td>Shared templates</td></tr>
+  </table>
+  <p>No write, delete or administer scope is requested.</p>
+
+  <h2>Protection against malicious content</h2>
+  <ul>
+    <li><strong>Cross-site scripting.</strong> Work item text is never inserted as HTML. The renderer escapes every value, accepts only <code>http</code>, <code>https</code> and <code>mailto</code> links, only hexadecimal colours, and only PNG, JPEG, GIF or WebP data images. Unknown content types fall back to plain text. This is covered by automated tests and by a browser check that loads hostile content and confirms nothing executes.</li>
+    <li><strong>Spreadsheet formula injection.</strong> In CSV files, a character that would start a formula (<code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>) gets an apostrophe in front of it at the start of a cell, also behind leading white space, and after every comma, semicolon, tab or line break inside a cell, because a spreadsheet that splits on a different separator would start a new cell there. Cells that contain a comma, semicolon, tab, quote or line break are quoted. This is covered by automated tests.</li>
+    <li><strong>Query injection.</strong> Values taken from the page context (keys, sprint, board, filter and space IDs) are checked against strict patterns before they are placed in a JQL search.</li>
+    <li><strong>Template input.</strong> The back end validates every template before storing it and keeps only known properties; logos must be raster images within the size limit. Templates read back from browser storage are validated again.</li>
+    <li><strong>Authorisation.</strong> Saving or deleting a shared template requires the matching Jira permission, checked on the back end for the signed-in person on every call. Templates of a space, and their logos, are only returned to people who can browse that space.</li>
+    <li><strong>Browser policy.</strong> The app relaxes Atlassian's default content security policy in one way only: inline styles, which the page layout needs. Inline scripts, <code>eval</code> and external scripts stay blocked.</li>
+  </ul>
+
+  <h2>Hosting, residency and retention</h2>
+  <ul>
+    <li>Compute and storage are provided by Atlassian Forge. Data residency of the stored templates follows Atlassian's Forge storage for your site.</li>
+    <li>Shared templates are kept until someone deletes them or the app is uninstalled; Atlassian then removes app storage under its own retention rules.</li>
+    <li>Personal templates are kept in the browser until deleted in Proofsheet, or until the browser's stored data for the app's frame is cleared. That frame is served from an Atlassian address that is separate from your Jira address.</li>
+  </ul>
+
+  <h2>Third-party code</h2>
+  <p>The code that runs in your browser contains Proofsheet's own code and code from seven packages: Atlassian's <code>@forge/bridge</code>, <code>@forge/egress</code> and <code>@forge/i18n</code>, and four open-source libraries: <code>qrcode-generator</code> (MIT), <code>iframe-resizer</code> (MIT), <code>lodash</code> (MIT) and <code>tslib</code> (0BSD). Their licence texts are delivered with the app in a file named <code>THIRD-PARTY-NOTICES.txt</code>. The back end uses Atlassian's <code>@forge/api</code>, <code>@forge/kvs</code> and <code>@forge/resolver</code>. The full list of dependencies with licences is available from the vendor on request.</p>
+
+  <h2>What has and has not been verified</h2>
+  <p>As of 2026-12-01:</p>
+  <ul>
+    <li>Version 1.0 is tested with automated tests and in a local browser harness (Microsoft Edge).</li>
+    <li>It has been deployed to Atlassian's Forge development environment and installed on one test Jira site. Atlassian's Forge linter reported no issues, and the Forge command-line tool reported that deployment as eligible for "Runs on Atlassian".</li>
+    <li>Inside Jira, on that test site, these were seen working: opening the app from the Apps menu, the three layouts on a small set of work items, choosing a template, and the CSV and HTML downloads.</li>
+    <li>Not yet verified inside Jira: printing from the app's frame in each browser, the other places the app can be opened from, team-managed boards, inline images, the trial and unlicensed states, use by a second person who is not an admin (including Atlassian's consent prompt), and dark theme.</li>
+    <li>Atlassian's Marketplace security scan has not been run against it, because the app has not yet been submitted. No penetration test and no third-party security review has been done.</li>
+  </ul>
+  <p>The vendor updates this section as these are done.</p>
+
+  <h2>Reporting a vulnerability</h2>
+  <p>Write to the security contact given on the support page that is linked from the Proofsheet listing on the Atlassian Marketplace. Please do not open a public ticket for a security problem.</p>
+</div></main>
+<footer><div class="wrap">Proofsheet security and privacy statement, version 1.0.</div></footer>
+</body>
+</html>
