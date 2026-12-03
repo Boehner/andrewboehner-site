@@ -2,42 +2,46 @@
 
 Last updated: December 2, 2026
 
-These terms apply to this website and to the apps for Atlassian products made by Andrew Boehner ("we", "us"), including Tallywise. Apps bought through the Atlassian Marketplace are also covered by Atlassian's Marketplace terms and the app's end user agreement shown at purchase; if they conflict with these terms, those govern.
+These Terms of Use ("Terms") govern your use of this website and of the apps for Atlassian products published by Andrew Boehner ("we", "us"), including Tallywise (the "Apps"). Apps obtained through the Atlassian Marketplace are also subject to the Atlassian Marketplace terms and to the end user agreement presented at purchase; if those conflict with these Terms, they control.
 
-## 1. Independent project
+## 1. Operator
 
-The apps and this website are an independent personal project of Andrew Boehner. They are not affiliated with, endorsed by, sponsored by or made on behalf of any employer or other company, and no other company owns them, has any role in them, or is responsible for them. Nothing on this site is a statement by, or on behalf of, any other organization.
+This website and the Apps are owned and operated by Andrew Boehner in an individual capacity. Statements on this website and in the Apps are made solely by Andrew Boehner and do not represent the views or positions of any other person or organization. No other person or organization owns, operates, controls, or is responsible for this website or the Apps.
 
-The apps are not made or endorsed by Atlassian. Atlassian, Jira, Confluence and Rovo are trademarks of Atlassian, used here only to say which products the apps work with.
+The Apps are not made, sponsored, or endorsed by Atlassian. Atlassian, Jira, Confluence, and Rovo are trademarks of Atlassian Pty Ltd, used only to identify the products the Apps work with.
 
-## 2. Use of the apps
+## 2. Licence and use
 
-You may use an app on the Atlassian sites where it is installed, under the licence you obtained through the Atlassian Marketplace (or free of charge where offered). You are responsible for how you configure the app and for the data in your Atlassian site.
+Subject to these Terms and to any licence you obtain through the Atlassian Marketplace, you may use the Apps on the Atlassian sites where they are installed. You are responsible for how you configure the Apps and for the data in your Atlassian sites. You may not reverse engineer, resell, or use the Apps in violation of law.
 
-## 3. No warranty
+## 3. Intended use
 
-The apps and this website are provided "as is" and "as available", without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, accuracy and non-infringement. We do not promise that the apps will be uninterrupted or error-free, or that points, leaderboards or other results will be correct or suitable for any decision about any person.
+Points, badges, and leaderboards are provided for team recognition only. They are not a measure of individual performance and must not be used as the basis for decisions about hiring, compensation, promotion, discipline, or termination.
 
-## 4. Not for employment decisions
+## 4. Disclaimer of warranties
 
-Points, badges and leaderboards are for team recognition and fun. They are not a measure of anyone's performance and must not be used as the basis for decisions about hiring, pay, promotion, discipline or dismissal.
+THE WEBSITE AND THE APPS ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, OR NON-INFRINGEMENT. WE DO NOT WARRANT THAT THE APPS WILL BE UNINTERRUPTED, ERROR-FREE, OR SECURE, OR THAT ANY RESULTS WILL BE ACCURATE OR RELIABLE.
 
 ## 5. Limitation of liability
 
-To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or goodwill, arising from the apps or this website. Our total liability for any claim is limited to the amount you paid for the app in the 12 months before the claim.
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT WILL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF PROFITS, REVENUE, DATA, OR GOODWILL, ARISING OUT OF OR RELATING TO THE WEBSITE OR THE APPS, HOWEVER CAUSED AND UNDER ANY THEORY OF LIABILITY, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. OUR TOTAL LIABILITY FOR ALL CLAIMS WILL NOT EXCEED THE AMOUNT YOU PAID FOR THE APP GIVING RISE TO THE CLAIM IN THE TWELVE (12) MONTHS BEFORE THE CLAIM AROSE.
 
-## 6. Indemnity
+## 6. Indemnification
 
-You agree to indemnify us against claims arising from your misuse of an app or your breach of these terms.
+You agree to defend, indemnify, and hold us harmless from any claims, damages, losses, and expenses (including reasonable attorneys' fees) arising out of your use or misuse of the Apps or your breach of these Terms.
 
 ## 7. Changes and termination
 
-We may change or discontinue an app or these terms. Material changes to these terms are posted here at least 30 days before they take effect.
+We may modify or discontinue the website or any App at any time. We will post changes to these Terms on this page; material changes take effect no sooner than thirty (30) days after posting. Continued use after changes take effect constitutes acceptance.
 
-## 8. Governing law
+## 8. Governing law and venue
 
-These terms are governed by the laws of the State of Indiana, USA, without regard to conflict-of-law rules.
+These Terms are governed by the laws of the State of Indiana, USA, without regard to its conflict-of-laws rules. Any dispute will be brought exclusively in the state or federal courts located in Indiana, and you consent to their jurisdiction.
 
-## 9. Contact
+## 9. Severability; entire agreement
+
+If any provision of these Terms is held unenforceable, the remaining provisions remain in effect. These Terms, together with any applicable Marketplace terms and end user agreement, are the entire agreement between you and us regarding the website and the Apps.
+
+## 10. Contact
 
 support@andrewboehner.com

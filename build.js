@@ -33,7 +33,7 @@ nav{font-size:.95rem;margin-bottom:2rem}footer{margin-top:3rem;font-size:.9rem;o
 </style></head><body>
 <nav><a href="/">Andrew Boehner</a></nav>
 ${body}
-<footer>An independent personal project of Andrew Boehner, not affiliated with any employer or other company, or with Atlassian. <a href="/terms.html">Terms of use</a> · Questions: <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a></footer>
+<footer>© 2026 Andrew Boehner · <a href="/terms.html">Terms of use</a> · <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a><br>Not affiliated with or endorsed by Atlassian.</footer>
 </body></html>
 `;
 
