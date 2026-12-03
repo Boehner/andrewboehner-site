@@ -33,7 +33,7 @@ nav{font-size:.95rem;margin-bottom:2rem}footer{margin-top:3rem;font-size:.9rem;o
 </style></head><body>
 <nav><a href="/">Andrew Boehner</a></nav>
 ${body}
-<footer>Questions: <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a></footer>
+<footer>An independent personal project of Andrew Boehner, not affiliated with any employer or other company, or with Atlassian. <a href="/terms.html">Terms of use</a> · Questions: <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a></footer>
 </body></html>
 `;
 
@@ -46,6 +46,7 @@ for (const a of apps) {
   fs.writeFileSync(path.join(OUT, a.slug, 'privacy.html'), page(a.name + ' Privacy Policy', md(fs.readFileSync(a.privacy, 'utf8'))));
   a.ok = true;
 }
+fs.writeFileSync(path.join(OUT, 'terms.html'), page('Terms of Use', md(fs.readFileSync(path.join(__dirname, 'TERMS.md'), 'utf8'))));
 const list = apps.filter((a) => a.ok).map((a) => `<li><strong>${esc(a.name)}</strong>: ${esc(a.what)} <a href="/${a.slug}/privacy.html">Privacy policy</a></li>`).join('\n');
 fs.writeFileSync(path.join(OUT, 'index.html'), page('Andrew Boehner: apps for Jira and Confluence', `<h1>Apps for Jira and Confluence</h1>
 <p>I'm Andrew Boehner, an independent developer. I build focused apps for Atlassian's Jira and Confluence that run entirely on Atlassian's cloud and send no data anywhere else.</p>
