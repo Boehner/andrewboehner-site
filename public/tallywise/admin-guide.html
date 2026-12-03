@@ -21,7 +21,7 @@
 <p>Choose <em>All spaces</em> to edit the site rules, or pick a space to give it its own rules (it starts as a copy of the site rules; "Use the site rules for this space" removes the override).</p>
 <ul>
 <li><strong>Points by work type.</strong> "*" is every type not listed. Names match without regard to case.</li>
-<li><strong>Size.</strong> Points per story point, the most story points counted for one item, and hours of original estimate per point for items without story points (0 ignores estimates). Tallywise finds the story point fields itself (Jira's "Story point estimate" first, then a number field called "Story Points").</li>
+<li><strong>Size.</strong> Off by default (0), so that whoever sets an estimate does not decide someone else's points. If your team trusts its estimates: points per story point, the most story points counted for one item, and hours of original estimate per point for items without story points (0 ignores estimates). Tallywise finds the story point fields itself (Jira's "Story point estimate" first, then a number field called "Story Points").</li>
 <li><strong>Bugs.</strong> Which work types are bugs, and extra points by priority.</li>
 <li><strong>Bonuses.</strong> Completing an item someone else reported; a person's first item (once); streak milestones.</li>
 </ul>
@@ -32,7 +32,7 @@
 <li><strong>Daily limit per person</strong> in points, by local day (0 = no limit).</li>
 <li><strong>Time zone</strong> decides when days, weeks (Monday start) and months begin. <strong>Working days</strong> decide which days count for streaks.</li>
 <li><strong>Leave out</strong> spaces, work types, and people or bots. App accounts never score anyway.</li>
-<li><strong>Show teams only</strong> hides every individual from every leaderboard.</li>
+<li><strong>Show teams only</strong> hides every individual from every leaderboard. Tallywise is for recognition, not for measuring people: if points could end up in performance reviews, switch this on.</li>
 <li><strong>Site-wide leaderboard</strong> on or off. Note: the site-wide board shows names and totals from all spaces to every user of the site, including spaces they cannot open (never work item keys). Switch it off if that is a concern; space boards check that the viewer can browse the space.</li>
 </ul>
 <h2>Teams</h2>
