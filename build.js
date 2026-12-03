@@ -33,12 +33,12 @@ nav{font-size:.95rem;margin-bottom:2rem}footer{margin-top:3rem;font-size:.9rem;o
 </style></head><body>
 <nav><a href="/">Andrew Boehner</a></nav>
 ${body}
-<footer>© 2026 Andrew Boehner · <a href="/terms.html">Terms of use</a> · <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a><br>Not affiliated with or endorsed by Atlassian.</footer>
+<footer>© 2026 Andrew Boehner · <a href="/terms.html">Terms of use</a> · <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a></footer>
 </body></html>
 `;
 
 const apps = [
-  { slug: 'tallywise', name: 'Tallywise', what: 'Points, badges and leaderboards for finished Jira work, with a Rovo agent that answers questions about them.', privacy: path.join(__dirname, '..', 'trophies', 'listing', 'PRIVACY-published.md') },
+  { slug: 'tallywise', name: 'Tallywise', what: 'Team points, badges and leaderboards for finished work, with an assistant that answers questions about them.', privacy: path.join(__dirname, '..', 'trophies', 'listing', 'PRIVACY-published.md') },
 ];
 for (const a of apps) {
   if (!fs.existsSync(a.privacy)) { console.log('skip (no published privacy policy yet):', a.slug); continue; }
@@ -48,10 +48,11 @@ for (const a of apps) {
 }
 fs.writeFileSync(path.join(OUT, 'terms.html'), page('Terms of Use', md(fs.readFileSync(path.join(__dirname, 'TERMS.md'), 'utf8'))));
 const list = apps.filter((a) => a.ok).map((a) => `<li><strong>${esc(a.name)}</strong>: ${esc(a.what)} <a href="/${a.slug}/privacy.html">Privacy policy</a></li>`).join('\n');
-fs.writeFileSync(path.join(OUT, 'index.html'), page('Andrew Boehner: apps for Jira and Confluence', `<h1>Apps for Jira and Confluence</h1>
-<p>I'm Andrew Boehner, an independent developer. I build focused apps for Atlassian's Jira and Confluence that run entirely on Atlassian's cloud and send no data anywhere else.</p>
+fs.writeFileSync(path.join(OUT, 'index.html'), page('Andrew Boehner', `<h1>Andrew Boehner</h1>
+<p>Software and apps.</p>
+<h2>Products</h2>
 <ul>
 ${list}
 </ul>
-<p>For support or privacy questions, email <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a>.</p>`));
+<p>Support and privacy questions: <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a>. See also the <a href="/terms.html">terms of use</a>.</p>`));
 console.log('built', fs.readdirSync(OUT, { recursive: true }).join(', '));
