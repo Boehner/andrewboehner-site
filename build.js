@@ -38,8 +38,15 @@ ${body}
 `;
 
 const apps = [
-  { slug: 'tallywise', name: 'Tallywise', what: 'Team points, badges and leaderboards for finished work, with an assistant that answers questions about them.', privacy: path.join(__dirname, '..', 'trophies', 'listing', 'PRIVACY-published.md') },
+  { slug: 'tallywise', name: 'Tallywise', what: 'Team points, badges and leaderboards for finished work, with an assistant that answers questions about them.', privacy: path.join(__dirname, '..', 'trophies', 'listing', 'PRIVACY-published.md'), docs: path.join(__dirname, '..', 'trophies', 'docs') },
 ];
+// Copy each product's own help pages (index, guides, security statement) next to its privacy policy.
+for (const a of apps) {
+  if (!a.docs || !fs.existsSync(a.docs)) continue;
+  fs.mkdirSync(path.join(OUT, a.slug), { recursive: true });
+  for (const f of fs.readdirSync(a.docs)) if (/\.(html|css|svg)$/.test(f)) fs.copyFileSync(path.join(a.docs, f), path.join(OUT, a.slug, f));
+  a.hasDocs = true;
+}
 for (const a of apps) {
   if (!fs.existsSync(a.privacy)) { console.log('skip (no published privacy policy yet):', a.slug); continue; }
   fs.mkdirSync(path.join(OUT, a.slug), { recursive: true });
@@ -47,7 +54,7 @@ for (const a of apps) {
   a.ok = true;
 }
 fs.writeFileSync(path.join(OUT, 'terms.html'), page('Terms of Use', md(fs.readFileSync(path.join(__dirname, 'TERMS.md'), 'utf8'))));
-const list = apps.filter((a) => a.ok).map((a) => `<li><strong>${esc(a.name)}</strong>: ${esc(a.what)} <a href="/${a.slug}/privacy.html">Privacy policy</a></li>`).join('\n');
+const list = apps.filter((a) => a.ok).map((a) => `<li><strong>${esc(a.name)}</strong>: ${esc(a.what)} ${a.hasDocs ? `<a href="/${a.slug}/">Documentation</a> · ` : ''}<a href="/${a.slug}/privacy.html">Privacy policy</a></li>`).join('\n');
 fs.writeFileSync(path.join(OUT, 'index.html'), page('Andrew Boehner', `<h1>Andrew Boehner</h1>
 <p>Software and apps.</p>
 <h2>Products</h2>

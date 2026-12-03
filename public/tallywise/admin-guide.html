@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin guide - Tallywise</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Tallywise for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html">User guide</a><a href="admin-guide.html" aria-current="page">Admin guide</a><a href="security-privacy.html">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Admin guide</h1>
+<p>Settings are under <strong>Jira settings &gt; Apps &gt; Tallywise settings</strong> (also the <strong>Configure</strong> button in Manage apps). Only Jira admins can open or change them; every change is checked on the server.</p>
+<h2>Install</h2>
+<p>Install from the Atlassian Marketplace. Tallywise asks to read work items and users, to store its own data, and to report stored account IDs to Atlassian's personal data service. It never changes anything in Jira. Points start with the next work item that reaches done; use <a href="#history">History</a> for earlier work.</p>
+<h2>Points</h2>
+<p>Choose <em>All spaces</em> to edit the site rules, or pick a space to give it its own rules (it starts as a copy of the site rules; "Use the site rules for this space" removes the override).</p>
+<ul>
+<li><strong>Points by work type.</strong> "*" is every type not listed. Names match without regard to case.</li>
+<li><strong>Size.</strong> Points per story point, the most story points counted for one item, and hours of original estimate per point for items without story points (0 ignores estimates). Tallywise finds the story point fields itself (Jira's "Story point estimate" first, then a number field called "Story Points").</li>
+<li><strong>Bugs.</strong> Which work types are bugs, and extra points by priority.</li>
+<li><strong>Bonuses.</strong> Completing an item someone else reported; a person's first item (once); streak milestones.</li>
+</ul>
+<p>Rule changes apply to items completed after you save. To apply them to earlier items, run History in "rescore" mode.</p>
+<h2>Fairness and privacy</h2>
+<ul>
+<li><strong>Award points</strong> pauses scoring without deleting anything.</li>
+<li><strong>Daily limit per person</strong> in points, by local day (0 = no limit).</li>
+<li><strong>Time zone</strong> decides when days, weeks (Monday start) and months begin. <strong>Working days</strong> decide which days count for streaks.</li>
+<li><strong>Leave out</strong> spaces, work types, and people or bots. App accounts never score anyway.</li>
+<li><strong>Show teams only</strong> hides every individual from every leaderboard.</li>
+<li><strong>Site-wide leaderboard</strong> on or off. Note: the site-wide board shows names and totals from all spaces to every user of the site, including spaces they cannot open (never work item keys). Switch it off if that is a concern; space boards check that the viewer can browse the space.</li>
+</ul>
+<h2>Teams</h2>
+<p>Name a team and add people. A team's total is the sum of its members' points; a person can be in several teams. People who left the leaderboards are not counted. Up to 50 teams, 200 people each and 3,000 memberships in total.</p>
+<h2>Badges</h2>
+<p>The nine built-in badges are always on. Add your own: name, description, the rule (items completed, bugs, items others reported, points, best streak, items in one sprint), the number that earns it, a colour and a shape. A new badge is awarded the next time the person completes an item.</p>
+<h2 id="history">History</h2>
+<p>Pick a date range (at most 366 days), optionally some spaces, and a mode:</p>
+<ul>
+<li><strong>Fill gaps</strong> awards items completed in the range that have no award yet.</li>
+<li><strong>Rescore</strong> takes back and awards again every item in the range with the current rules.</li>
+</ul>
+<p>Items are found with JQL (<code>statusCategory = Done AND statusCategoryChangedDate</code> in the range) and scored oldest first, 50 at a time in the background; up to 20,000 items per run. Only assigned items score from history. Running the same range twice changes nothing. One run at a time; you can cancel it.</p>
+<h2>Audit log and CSV</h2>
+<p>Every award and reversal is logged with the work item, the person, the points and each rule that made them. Choose a range of up to 92 days (UTC) and download a CSV, comma or semicolon separated. Cells that a spreadsheet could run as a formula are written with a leading apostrophe. Entries older than 400 days are deleted automatically.</p>
+<h2>Licensing</h2>
+<p>If the subscription is not active, Tallywise is read-only: everything earned stays visible, no new points are awarded, settings and history runs cannot be changed. People can still leave or rejoin the leaderboards.</p>
+<h2>Troubleshooting</h2>
+<table>
+<tr><th>Symptom</th><th>Check</th></tr>
+<tr><td>No points for a completed item</td><td>Wait a few minutes. Is the space, work type or person excluded? Is the status in the Done category? Was the daily limit reached (the audit log shows "Daily cap")? Is scoring switched on? Is the subscription active?</td></tr>
+<tr><td>Points went to the wrong person</td><td>Points go to the assignee at the moment of completion. Reopen, reassign and complete again.</td></tr>
+<tr><td>"This sprint" is empty</td><td>It shows the active sprint in which this space last had a completed item. Sprints need Jira sprints on the work items.</td></tr>
+<tr><td>Names show as "Someone"</td><td>The viewer may not be allowed to see that person's profile.</td></tr>
+<tr><td>Story points are ignored</td><td>Tallywise looks for Jira's story point fields; a custom field with a different name is not detected.</td></tr>
+</table>
+</div></main>
+<footer><div class="wrap">Tallywise documentation. Jira is a trademark of Atlassian. Tallywise is not made by Atlassian.</div></footer>
+</body>
+</html>

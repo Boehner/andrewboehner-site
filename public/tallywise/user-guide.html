@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User guide - Tallywise</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Tallywise for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html" aria-current="page">User guide</a><a href="admin-guide.html">Admin guide</a><a href="security-privacy.html">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>User guide</h1>
+<h2>How you earn points</h2>
+<p>When a work item moves into a status in the <em>Done</em> category (the green column on most boards), Tallywise gives points to its assignee. If nobody is assigned, the person who moved it to done gets them. Points usually appear within a minute; Atlassian can take up to a few minutes to tell the app.</p>
+<p>What a work item is worth depends on rules your Jira admin sets. Out of the box:</p>
+<table>
+<tr><th>What</th><th>Points</th></tr>
+<tr><td>Story</td><td>3</td></tr>
+<tr><td>Task, Bug, and any other type</td><td>2</td></tr>
+<tr><td>Sub-task</td><td>1</td></tr>
+<tr><td>Epic</td><td>0</td></tr>
+<tr><td>Each story point (up to 13); without story points, each 4 hours of original estimate</td><td>+1</td></tr>
+<tr><td>Bug, by priority: Highest / High / Medium / Low / Lowest</td><td>+5 / +3 / +2 / +1 / +1</td></tr>
+<tr><td>Completing an item someone else reported</td><td>+1</td></tr>
+<tr><td>Your first completed item ever (once)</td><td>+5</td></tr>
+<tr><td>Working-day streak reaching 3 / 5 / 10 / 20 days (first item of the day)</td><td>+2 / +5 / +10 / +20</td></tr>
+</table>
+<p>There is a daily limit (60 points by default) so that a burst of closing old items does not swamp the board. Items over the limit still count as completed; they just add no more points that day.</p>
+<p>The <strong>Points</strong> panel on a work item shows what it earned and why.</p>
+<h2>Reopening</h2>
+<p>If a work item is moved out of done, its points are taken back everywhere. Completing it again scores it again, once. The first-item bonus is never paid twice.</p>
+<h2>Streaks</h2>
+<p>A streak is the number of working days in a row on which you completed at least one item. Days that are not working days (Saturday and Sunday unless your admin changed it) are skipped: they neither add to a streak nor break it. Days follow the time zone your admin chose for the site.</p>
+<h2>Leaderboards</h2>
+<ul>
+<li><strong>Space page:</strong> this sprint, this week, this month and all time, for that space.</li>
+<li><strong>Apps page:</strong> this week, this month and all time across the site (if your admin has it switched on).</li>
+<li><strong>Dashboard gadget:</strong> any of these, for one space or the whole site.</li>
+</ul>
+<p>People with equal points share a place; the next place is skipped (1, 2, 2, 4). Weeks start on Monday. If your admin set up teams, team totals appear above the individual list; your admin can also show teams only.</p>
+<h2>Badges</h2>
+<p>Badges are earned once and kept, even if a later reopen lowers the count. Built in: First Finish (1 item), Ten Down (10), Half Century (50), Centurion (100), Bug Squasher (10 bugs), On a Roll (5 working days in a row), Unstoppable (10 in a row), Sprint Finisher (5 items in one sprint), Helping Hand (10 items someone else reported). Your admin may add more. <strong>My progress</strong> shows how far you are from each.</p>
+<h2>Leaving the leaderboards</h2>
+<p>On <strong>My progress</strong>, switch off <strong>Show me on leaderboards</strong>. You disappear from every leaderboard and from team totals straight away. You keep earning points and can still see your own progress. Your Jira admins can still see your entries in the audit log. Switch it back on at any time.</p>
+</div></main>
+<footer><div class="wrap">Tallywise documentation. Jira is a trademark of Atlassian. Tallywise is not made by Atlassian.</div></footer>
+</body>
+</html>

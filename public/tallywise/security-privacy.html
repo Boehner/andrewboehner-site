@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security and privacy - Tallywise</title>
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <img src="icon.svg" alt="">
+  <span class="name">Tallywise for Jira</span>
+  <nav><a href="index.html">Home</a><a href="user-guide.html">User guide</a><a href="admin-guide.html">Admin guide</a><a href="security-privacy.html" aria-current="page">Security and privacy</a></nav>
+</div></header>
+<main><div class="wrap">
+<h1>Security and privacy</h1>
+<p class="lead">Tallywise runs entirely on Atlassian's Forge platform. It has no servers of its own and sends no data outside Atlassian.</p>
+<h2>What Tallywise stores</h2>
+<p>In Atlassian's Forge storage for your site:</p>
+<ul>
+<li>The <strong>Atlassian account ID</strong> of each person who earned points, with their totals (points, items, bugs, items others reported, best streak, most items in one sprint), badges and when they were earned.</li>
+<li>Points and items per local day, for the last 62 days (for the daily limit and streaks).</li>
+<li>Points per leaderboard period (week, month, sprint, all time; per space and site-wide).</li>
+<li>Their last 10 awards (work item key, points, date).</li>
+<li>For each scored work item: who was credited, the points and the rules applied.</li>
+<li>An audit log of awards and reversals, kept 400 days.</li>
+<li>Whether a person chose not to appear on leaderboards.</li>
+<li>Settings, teams (names and member account IDs) and custom badges.</li>
+</ul>
+<p>Tallywise does <strong>not</strong> store names, e-mail addresses, avatars, or any work item text (summaries, descriptions, comments). Names on leaderboards are fetched by the viewer's browser from Jira when the page opens, so Jira's profile visibility applies.</p>
+<h2>What Tallywise reads</h2>
+<ul>
+<li>When a work item changes status: its type, priority, status category, assignee, reporter, space, story points, original estimate, sprint and the time it changed status. Read as the app.</li>
+<li>Your permissions (Jira admin? may you browse this space?), checked as you, on every request that needs them.</li>
+</ul>
+<h2>Erasure and retention</h2>
+<ul>
+<li>Every week Tallywise reports the account IDs it stores to Atlassian's personal data reporting service, as Atlassian requires of apps that store account IDs. For accounts Atlassian reports as <em>closed</em>, it deletes the person's totals, leaderboard entries and opt-out flag, removes them from teams and exclusions, and replaces their account ID with "erased" in the audit log and work item records.</li>
+<li>Audit log entries older than 400 days are deleted weekly.</li>
+<li>Uninstalling the app removes its access to the data. Atlassian's policy for deleting Forge app storage after an uninstall applies.</li>
+</ul>
+<h2>Who sees what</h2>
+<ul>
+<li>Space leaderboards: people who can browse that space.</li>
+<li>Site-wide leaderboard and gadgets showing it: every user of the site; names and totals only. Admins can switch it off.</li>
+<li>The Points panel on a work item: people who can see the work item. It names the person credited unless they left the leaderboards.</li>
+<li>My progress: only you.</li>
+<li>Settings, history and the audit log (with account IDs): Jira admins only.</li>
+</ul>
+<h2>Security</h2>
+<ul>
+<li>No public endpoints, no secrets, no outside connections, no write access to Jira.</li>
+<li>All text from Jira or from admins is escaped before display; badge artwork is drawn from fixed shapes and a hex colour only.</li>
+<li>CSV exports neutralise spreadsheet formulas.</li>
+<li>Events are processed one at a time per site and the same completion can never score twice.</li>
+</ul>
+<p>Security reports: see the support page.</p>
+</div></main>
+<footer><div class="wrap">Tallywise documentation. Jira is a trademark of Atlassian. Tallywise is not made by Atlassian.</div></footer>
+</body>
+</html>
