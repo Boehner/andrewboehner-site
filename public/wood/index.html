@@ -3,11 +3,26 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="wood-api" content="">
-<title>Wood preview</title><meta name="description" content="Try six woods on 6 pieces of furniture, from a coffee table to a bookshelf. Rotate the design, save a picture or share a favorite combination.">
-<link rel="canonical" href="https://andrewboehner.com/wood/"><meta property="og:title" content="Wood preview"><meta property="og:description" content="Try six woods on 6 pieces of furniture, from a coffee table to a bookshelf. Rotate the design, save a picture or share a favorite combination."><meta property="og:type" content="website"><meta property="og:url" content="https://andrewboehner.com/wood/"><meta property="og:image" content="https://andrewboehner.com/wood/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/tools.css"><script defer src="/wood/view.js"></script></head>
+<title>Wood preview</title><meta name="description" content="Describe a chair, table, bed or shelf. Change the wood, add cushions or feathers, rotate in 3D and save your free concept.">
+<link rel="canonical" href="https://andrewboehner.com/wood/"><meta property="og:title" content="Wood preview"><meta property="og:description" content="Describe a chair, table, bed or shelf. Change the wood, add cushions or feathers, rotate in 3D and save your free concept."><meta property="og:type" content="website"><meta property="og:url" content="https://andrewboehner.com/wood/"><meta property="og:image" content="https://andrewboehner.com/wood/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/tools.css"><script defer src="/wood/view.js"></script><link rel="stylesheet" href="/wood/sketch.css"><script defer src="/wood/sketch.js"></script></head>
 <body><header><a class="brand" href="/">Wood preview</a><nav><a href="/#tools">Tools</a><a href="/#docs">App guides</a><a href="mailto:support@andrewboehner.com">Support</a></nav></header>
-<main id="tools"><div class="tag">01 &nbsp; / &nbsp; Visualizer</div><h1>Wood preview</h1><p>Choose a piece and tap a wood to see the difference.</p>
+<main id="tools">
+<div class="tag">Wood preview &nbsp; / &nbsp; Free 3D sketch</div>
+<h1>What do you want to build?</h1>
+<form id="idea"><input id="ask" aria-label="Describe your furniture" placeholder="A walnut chair with ivory feathers" maxlength="180" required autocomplete="off"><button class="primary">Show me <span aria-hidden="true">→</span></button></form>
+<div id="ideas" aria-label="Try an example"><button>A chair</button><button>A chair with feathers on it</button><button>Round oak table</button><button>Blue bunk bed</button></div>
+<p id="feedback" role="status"></p>
+<section id="design" aria-label="3D furniture concept"><div id="render"><canvas id="drawing" width="960" height="720" aria-label="Furniture concept. Drag to rotate or use the arrow buttons."></canvas><div id="angles"><button id="ccw" aria-label="Turn left">↶</button><button id="cw" aria-label="Turn right">↷</button></div></div>
+<div id="options"><div class="tag" id="caption">Example</div><h2 id="title"></h2><p id="desc"></p>
+<div class="tag">Try a change</div><div id="edits"></div>
+<div class="actions"><button class="primary" id="download">Save image</button><button id="share">Copy link</button></div>
+<p id="saved" role="status"></p>
+<small>Drag to turn. This is a visual concept only. It hasn’t been built or load-tested. Colors and grain are simulated.</small></div></section>
+<details id="help"><summary>What can I describe?</summary>
+<p>Try a chair, armchair, sofa, stool, bench, table, desk, bed, bunk bed or bookshelf. Add a wood, a color, cushions, arms, a round top or feathers. Try “make it cherry” or “remove the feathers” next. For proportions, use width × depth × height in inches, like “oak desk 48 x 24 x 30”.</p>
+<p>The sketch uses a set of shapes and keywords in your browser. Only the details shown in the summary were applied. Your words stay on this device. Shared links contain the design settings.</p></details>
+<details id="classic"><summary>Compare six original furniture models in six woods</summary>
 <section class="studio"><div><div class="stage"><img id="still" src="/wood/coffee-walnut.webp" alt="Walnut coffee table"><canvas hidden id="c" aria-label="Drag to rotate the furniture"></canvas></div><div class="actions"><button id="rotate">Rotate in 3D</button><button id="left" hidden aria-label="Rotate left">←</button><button id="right" hidden aria-label="Rotate right">→</button></div><small id="stat" role="status"></small></div>
 <div class="panel"><label for="piece">Furniture</label><select id="piece"></select><div class="tag" id="size"></div><div class="tag">Wood species</div><div class="woods" id="woods"></div>
 <div class="tag" id="padtag" hidden>Pad color</div><div class="woods" id="pads" hidden></div>
@@ -16,5 +31,5 @@
 <div class="extend" id="owned" hidden><div class="tag">Extended view open</div><p>All 22 pieces are open on this device.</p><button id="copycode">Copy unlock code</button><p id="ownstat" role="status"></p></div>
 <small>Links remember the piece and wood. Color and grain are simulated. Check a real sample before buying.</small></div></section>
 <section class="sheet" id="cut" hidden><div class="tag">Cut list</div><h3 id="cutname"></h3><table><thead><tr><th>Part</th><th>Qty</th><th>Size</th></tr></thead><tbody id="cutrows"></tbody></table><p id="cutsum"></p><p id="ships"></p></section>
-<noscript>Enable JavaScript to change the preview.</noscript></main>
+</details><noscript>Enable JavaScript to change the preview.</noscript></main>
 <footer>© 2026 Wood preview <a href="/terms.html">Terms of use</a><a href="mailto:support@andrewboehner.com">Support</a></footer></body></html>
