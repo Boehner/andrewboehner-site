@@ -3,7 +3,7 @@
 // Zero dependencies. Run: node build.js  -> writes ./public
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, 'public');
-fs.rmSync(OUT, { recursive: true, force: true });
+// The homepage and interactive tools are maintained directly in public/.
 fs.mkdirSync(OUT, { recursive: true });
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -55,12 +55,4 @@ for (const a of apps) {
   a.ok = true;
 }
 fs.writeFileSync(path.join(OUT, 'terms.html'), page('Terms of Use', md(fs.readFileSync(path.join(__dirname, 'TERMS.md'), 'utf8'))));
-const list = apps.filter((a) => a.ok).map((a) => `<li><strong>${esc(a.name)}</strong>: ${esc(a.what)} ${a.hasDocs ? `<a href="/${a.slug}/">Documentation</a> · ` : ''}<a href="/${a.slug}/privacy.html">Privacy policy</a></li>`).join('\n');
-fs.writeFileSync(path.join(OUT, 'index.html'), page('Andrew Boehner', `<h1>Andrew Boehner</h1>
-<p>Software and apps.</p>
-<h2>Products</h2>
-<ul>
-${list}
-</ul>
-<p>Support and privacy questions: <a href="mailto:support@andrewboehner.com">support@andrewboehner.com</a>. See also the <a href="/terms.html">terms of use</a>.</p>`));
 console.log('built', fs.readdirSync(OUT, { recursive: true }).join(', '));
