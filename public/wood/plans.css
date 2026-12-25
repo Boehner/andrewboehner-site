@@ -97,3 +97,10 @@ main:has(.choices){padding-top:29px}main:has(.choices) h1{font-size:clamp(37px,1
 .choices+.note{text-align:left;margin:26px 0 15px;font-size:14px}
 }
 @media screen and (max-width:370px){.choice div{display:flex;align-items:stretch}.choice b{width:100%}}
+
+.wood-pack{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;background:#e8ece2;color:#233d31;padding:clamp(20px,3vw,36px);margin:24px 0 36px;border-radius:6px}
+.wood-pack div{flex:1 1 520px}.wood-pack h2{font-size:clamp(26px,3vw,36px);margin:6px 0 12px;line-height:1.1}
+.wood-pack p{max-width:68ch;margin:8px 0;font-size:16px}.wood-pack p:last-child{font-size:14px}
+.wood-pack a{display:inline-block;background:#293e33;color:white;padding:14px 18px;text-decoration:none;border-radius:4px;font-weight:600}
+.wood-pack a:hover{background:#425946}.wood-pack strong{font-size:15px}
+@media print{.wood-pack{display:none}}
