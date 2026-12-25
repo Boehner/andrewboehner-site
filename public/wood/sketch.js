@@ -232,7 +232,7 @@ function run(input,edit=false){
     d.round=/round|circle|circular|oval/.test(raw);
     if(!dims&&(d.round&&!/oval/.test(raw)||/square/.test(raw)))d.size=[d.size[0],d.size[0],d.size[2]];
   }
-  const unused=raw.replace(/\b(?:a|an|i|would|like|want|build|design|show|me|please|create|make|it|on|to|and|of|give|the|with|in|is|this|its|my|add|put|remove|without|no|only|all|change|use|turn|into|chair|sofa|couch|settee|armchair|bench|stool|bed|bunk|coffee|side|dining|table|desk|bookshelf|bookcase|shelf|steel|metal|matte|polished|chrome|stainless|iron|legs|frame|framework|wood|wooden|feathers?|plumes?|walnut|oak|maple|pine|poplar|cherry|x|by|inches|inch)\b/g,' ').replace(dims?/[\d.×"”]/g:/^$/g,'').replace(/[.,!?-]/g,' ').trim().split(/\s+/).filter(w=>w&&!(Object.hasOwn(hues,w)&&(d.pad||d.plumes||d.kind.includes('bed')||black&&w==='black'))&&!(seat&&/^(padded|cushions?|upholstered|pads?)$/.test(w))&&!(d.arms&&/^(arms|armrests?)$/.test(w))&&!(d.round&&/^(round|oval|circle|circular|top)$/.test(w)));
+  const unused=raw.replace(/\b(?:a|an|i|would|like|want|build|design|show|me|please|create|make|it|on|to|and|of|give|the|with|in|is|this|its|my|add|put|remove|without|no|only|all|change|use|turn|into|chair|sofa|couch|settee|armchair|bench|stool|bed|bunk|coffee|side|dining|table|desk|bookshelf|bookcase|shelf|steel|metal|matte|polished|chrome|stainless|iron|legs|frame|framework|framing|wood|wooden|feathers?|plumes?|walnut|oak|maple|pine|poplar|cherry|x|by|inches|inch)\b/g,' ').replace(dims?/[\d.×"”]/g:/^$/g,'').replace(/[.,!?-]/g,' ').trim().split(/\s+/).filter(w=>w&&!(Object.hasOwn(hues,w)&&(d.pad||d.plumes||d.kind.includes('bed')||black&&w==='black'))&&!(seat&&/^(padded|cushions?|upholstered|pads?)$/.test(w))&&!(d.arms&&/^(arms|armrests?)$/.test(w))&&!(d.round&&/^(round|oval|circle|circular|top)$/.test(w)));
   if(!key&&unused.length&&!edit)return error('I couldn’t apply that edit. Try “add feathers” or “black steel”.');
   el('feedback').textContent=unused.length?'Only the details in the summary are modeled. Check these words: '+unused.slice(0,8).join(' '):'';
   design=d;example=false;show();
@@ -255,16 +255,26 @@ canvas.onpointerdown=e=>{start=[e.clientX,e.clientY,yaw,tilt];canvas.setPointerC
 canvas.onpointermove=e=>{if(start)rotate(start[2]+(e.clientX-start[0])*.012,start[3]+(e.clientY-start[1])*.008)};
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=()=>{start=null};
 el('ccw').onclick=()=>rotate(yaw-.43,tilt);el('cw').onclick=()=>rotate(yaw+.43,tilt);
-if(location.hash&&location.hash.length<1100)try{
+function restoreLink(){
+  el('feedback').textContent='';
+  if(!location.hash){
+    design={...fresh('chair'),metal:'polished',pad:true,arms:true};
+    yaw=-.62;tilt=.29;example=true;show();return;
+  }
+  if(location.hash.length<1100)try{
   const [d,a,b]=JSON.parse(decodeURIComponent(location.hash.slice(1)));
   const known=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
   if(known(sizes,d.kind)&&known(woods,d.wood)&&known(hues,d.color)&&['','black','polished'].includes(d.metal)&&
      ['arms','pad','plumes','round'].every(k=>typeof d[k]==='boolean')&&Array.isArray(d.size)&&d.size.length===3&&
      d.size.every((v,i)=>Number.isFinite(v)&&v>=.45*sizes[d.kind][i]&&v<=2.25*sizes[d.kind][i])&&Number.isFinite(a)&&Number.isFinite(b)&&b>=-.28&&b<=1.28){
-    design=Object.fromEntries(Object.keys(fresh('chair')).map(k=>[k,d[k]]));yaw=a;tilt=b;example=false;
+    design=Object.fromEntries(Object.keys(fresh('chair')).map(k=>[k,d[k]]));yaw=a;tilt=b;example=false;show();return;
   }
-}catch{}
-show();
+  }catch{}
+  el('feedback').textContent='That design link could not be read. Try a new description.';
+  show();
+}
+window.addEventListener('hashchange',restoreLink);
+restoreLink();
 if(new URLSearchParams(location.search).has('piece')){
   el('classic').open=true;el('classic').scrollIntoView();
 }
