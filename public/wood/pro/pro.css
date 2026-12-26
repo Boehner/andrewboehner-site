@@ -25,6 +25,10 @@ p{color:#485348}
 .section-head{justify-content:space-between;margin:20px 0;font-size:15px}
 .section-head h2{font-size:clamp(30px,3.5vw,42px);margin:0}
 .drawings{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
+.feature{grid-column:span 2}
+.feature img{aspect-ratio:2.15;object-fit:contain}
+.feature figcaption{display:flex;justify-content:space-between;gap:4px 12px;align-items:baseline;flex-wrap:wrap}
+.feature figcaption span{margin:0}
 .tall{grid-row:span 2;display:flex;flex-direction:column}
 .tall img{min-height:0;height:0;flex:auto;object-fit:contain}
 img{display:block;width:100%;height:auto;background:#eee9df;border-radius:5px}
@@ -45,7 +49,7 @@ button.action:hover{background:#385845}
 .tools{border-top:1px solid #c8d1c2;margin-top:18px;padding-top:10px;flex-wrap:wrap;gap:4px 16px}
 #files{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));column-gap:8px}
 #files :is(.action,.fine){grid-column:1/-1}
-#files button:not(.action){text-align:left}
+#files button:not(.action){text-align:left;text-wrap:balance}
 #msg:not(:empty){margin:14px 0;color:#713b1a;font-size:16px}
 label{margin-top:15px;gap:8px}
 input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:#293e33}
@@ -65,9 +69,10 @@ header{padding:15px 0}
 .brand:before{width:24px;height:24px}
 main{grid-template-columns:minmax(0,1fr);gap:18px;margin-top:21px}
 h1{font-size:clamp(32px,10vw,55px);margin:7px 0 13px}
-.summary h1:after{content:"";display:block;aspect-ratio:4/1;margin:14px auto;background:url(desk.svg) left center/39% auto no-repeat,url(bookshelf.svg) 44% center/auto 100% no-repeat,url(nightstand.svg) 72% center/30% auto no-repeat,url(cubby.svg) 108% center/32% auto no-repeat,#eee9df;border-radius:5px}
+.summary h1:after{content:"";display:block;aspect-ratio:4/1;margin:14px auto;background:url(media.svg) left center/41% auto no-repeat,url(bookshelf.svg) 51% center/auto 100% no-repeat,url(drawerdesk.svg) right center/39% auto no-repeat,#eee9df;border-radius:5px}
 .links{margin-top:10px}
 .drawings{grid-template-columns:1fr 1fr;gap:20px 12px}
+.feature img{aspect-ratio:1.95}
 .section-head{flex-direction:column;align-items:start;margin:15px 0}
 figcaption{font-size:19px}
 figcaption span{font-size:13px}
