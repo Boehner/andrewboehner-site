@@ -122,7 +122,7 @@ function gears(c,deg){
 
 const $=s=>document.querySelector(s),canvas=$('canvas'),img=$('img'),play=$('#play'),angle=$('input');
 const buttons=Array.from(document.querySelectorAll('nav button')),pictures=[img.src,'/wood/signature/bloom/open.webp'];
-const labels=['AI rendering · Walnut, satin brass and a fluted evergreen base.','AI rendering · The six petals reveal the ochre lining. See Top view for the exact geometry.','Move the slider to turn the petals. Drag across the model to rotate your view.','The opening is the largest centered circle that fits between the petals.','Proposed drive under the rim. One internal ring links all six pivots. Circles show the gear sizes, with teeth omitted.'];
+const labels=['Concept rendering · Walnut, satin brass and a fluted evergreen base.','Concept rendering · The six petals reveal the ochre lining. See Top view for the exact geometry.','Move the slider to turn the petals. Drag across the model to rotate your view.','The opening is the largest centered circle that fits between the petals.','Proposed drive under the rim. One internal ring links all six pivots. Circles show the gear sizes, with teeth omitted.'];
 let view=0,frame=0,goal=44,yaw=-.21;
 function show(deg,moving=false){
  const res=moving?900:1440;

@@ -135,7 +135,7 @@ function render(canvas,deg,side){
 
 const $=s=>document.querySelector(s),canvas=$('canvas'),img=$('img'),play=$('#play'),angle=$('input');
 const buttons=Array.from(document.querySelectorAll('nav button')),pictures=[img.src,'/wood/signature/eclipse/open.webp'];
-const labels=['AI rendering · Bookmatched walnut with a fine brass inlay.','AI rendering · The semicircle becomes a writing surface. See the model for ledge size.','Drag the slider to see the upper half rotate on its horizontal edge.','The brass arms fold down beside the shelf. The dashed arc traces the outer face.'];
+const labels=['Concept rendering · Bookmatched walnut with a fine brass inlay.','Concept rendering · The semicircle becomes a writing surface. See the model for ledge size.','Drag the slider to see the upper half rotate on its horizontal edge.','The brass arms fold down beside the shelf. The dashed arc traces the outer face.'];
 let view=0,frame=0,goal=90;
 function show(deg,moving=false){
  const res=moving?660:1260;
