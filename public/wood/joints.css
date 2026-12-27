@@ -1,0 +1,22 @@
+.steps li.has-joint{display:block}
+.stage,.joint{display:flex;align-items:center;gap:22px}
+.joint{background:#fffdfa;border:1px solid #d4d9cd;border-radius:10px;padding:18px;margin:18px 0 0;break-inside:avoid;scroll-margin:16px}
+.joint svg{display:block;flex:none;width:45%;height:auto;max-height:none;margin:0}
+.joint h4{margin:0;font-size:19px;line-height:1.25;color:#863c20}
+.joint p{font-size:16px;line-height:1.46;margin-top:8px}
+#methods{margin-bottom:30px}
+@media screen and (max-width:760px){
+  .stage,.joint{display:block}
+  .joint{padding:14px}
+  .joint svg{width:100%;max-width:420px;margin:0 auto 16px}
+}
+@media print{
+  .steps li{padding:5px 0;margin:4px 0}
+  .steps li:has(#top),.steps li:has(#brackets){break-before:avoid}
+  .joint,.stage{gap:12px}
+  .joint{margin-top:5px;padding:5px;border-radius:0}
+  .joint svg{width:38%}
+  .joint h4{font-size:11pt}
+  .joint p{font-size:10pt;line-height:1.22;margin-top:4px}
+  #methods{margin-bottom:0}
+}
