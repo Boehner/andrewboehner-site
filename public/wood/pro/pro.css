@@ -98,3 +98,23 @@ h2{font-size:36px}
 }
 main:has(#files:not([hidden])) .drawings .feature{grid-column:span 2}
 main:has(#files:not([hidden])) .drawings :is([data-plan="bookshelf"],[data-plan="cubby"]){grid-column:span 1;order:2}
+
+.drawing-link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600}
+#preview{border:0;border-radius:14px;color:#29392f;background:#faf9f4;width:min(620px,94vw);padding:clamp(16px,3vw,30px);max-height:94vh;max-height:94dvh;overscroll-behavior:contain;box-shadow:0 24px 88px #172a2360}
+#preview::backdrop{background:#142720ac}
+body:has(#preview[open]){overflow:hidden}
+#preview small{display:block;font-size:11px;margin-right:36px;line-height:1.6;letter-spacing:.12em}
+#preview h2{font-size:clamp(27px,5vw,40px);margin:6px 22px 18px 0;letter-spacing:-.035em}
+#dismiss{position:absolute;right:9px;top:8px;display:grid;place-items:center;width:44px;height:44px;font-size:30px;line-height:1;text-decoration:none;padding:0}
+.excerpt{position:relative;background:#fff;border:1px solid #ddd8cb;border-radius:7px;padding:8px;overflow:hidden}
+.excerpt img{background:white}
+.locked{position:absolute;top:73%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:10px 14px;border-radius:25px;background:#293e33;color:white;font:600 14px Arial,sans-serif;box-shadow:0 3px 14px #172a2330}
+#sample-text{font-size:15px;margin:4px 0 9px}
+#sample-text summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;color:#754224;padding:9px 0}
+#first-step{padding:0 0 10px;line-height:1.5}
+#included{font-size:16px;line-height:1.45}
+#unlock{margin:17px 0 9px}
+#purchase-hint,#already{text-align:center;font-size:14px}
+#already{display:block;margin:0 auto}
+@media(max-width:480px){#preview{padding-bottom:10px}.excerpt{padding:3px}.locked{padding:7px 11px;font-size:12px}#included{font-size:15px}#sample-text summary{padding:11px 0}#preview h2{margin-bottom:13px}#unlock{margin-top:12px}}
+@media(max-height:520px) and (min-width:620px){.excerpt{float:left;width:48%;margin:0 18px 8px 0}#sample-text{margin-top:0}#unlock{clear:both}}

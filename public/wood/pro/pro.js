@@ -42,7 +42,7 @@
   try{await fn()}catch(error){
    show('buy',false);show('go',false);show('refresh',true);
    note(error.name==='Error'?error.message:'We couldn’t reach your library. Check access again before paying.');
-  }finally{clearTimeout(timer);busy=false}
+  }finally{clearTimeout(timer);busy=false;syncPreviews()}
  }
  function recover(){
   reset();show('restore',false);show('recovery',true);note('Enter your saved code to check your purchase.');
@@ -112,5 +112,77 @@
   });
  }
  window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+// The only public samples are flattened excerpts. Downloads still use the
+ // existing authenticated file buttons, including when access is restored.
+ const preview=el('preview'),planLinks=[...document.querySelectorAll('.drawing-link')];
+ const fileButtons=[...el('files').querySelectorAll('[data-file]')];
+ const offerText=el('included').textContent;
+ let selected;
+ function syncPreviews(){
+  const paid=!el('files').hidden;
+  for(const link of planLinks){
+   link.textContent=paid?'Download PDF ↓':'Preview instructions →';
+   link.setAttribute('aria-label',(paid?'Download PDF for ':'Preview instructions for ')+link.dataset.title);
+   if(paid)link.removeAttribute('aria-haspopup');
+   else link.setAttribute('aria-haspopup','dialog');
+  }
+  if(!preview.open)return;
+  const buying=!el('buy').hidden,continuing=!el('go').hidden;
+  const button=el('unlock');
+  button.disabled=busy;
+  button.textContent=busy?'Checking access…':paid?'Download this PDF ↓':continuing?'Continue to checkout →':
+   buying?'Unlock all 15 plans · $2':'Go to access panel ↑';
+  show('already',!paid&&!busy&&!el('restore').hidden);
+  el('included').textContent=paid?'Your Pro purchase includes this guide.':offerText;
+  el('purchase-hint').textContent=paid?'All 15 plans are unlocked.':
+   busy?'Please wait while we check your library.':
+   buying||continuing?'One payment in USD. No subscription.':el('msg').textContent;
+ }
+ function toPanel(){
+  preview.close();
+  const target=el('access');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+ }
+ function getSelected(){
+  const button=fileButtons.find(b=>b.dataset.file===selected.dataset.plan+'.pdf');
+  if(!button||busy)return;
+  if(preview.open)preview.close();
+  button.click();
+ }
+ for(const link of planLinks){
+  link.onclick=e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   selected=link.closest('[data-plan]');
+   if(!el('files').hidden){getSelected();return}
+   el('preview-title').textContent=link.dataset.title;
+   el('page-info').textContent='Assembly preview · Page '+link.dataset.page+' of '+link.dataset.total;
+   el('sample-text').open=false;
+   el('first-step').textContent=link.dataset.step;
+   el('sheet').src='/wood/pro/samples/'+selected.dataset.plan+'.webp';
+   el('sheet').alt='First illustrated step for '+link.dataset.title+' with later steps blurred';
+   preview.showModal();
+   preview.scrollTop=0;
+   syncPreviews();
+  };
+ }
+ el('dismiss').onclick=()=>preview.close();
+ preview.onclick=e=>{
+  if(e.target!==preview)return;
+  const rect=preview.getBoundingClientRect();
+  if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)preview.close();
+ };
+ el('already').onclick=()=>{if(!busy){toPanel();el('restore').click()}};
+ el('unlock').onclick=()=>{
+  if(busy)return;
+  if(!el('files').hidden){getSelected();return}
+  toPanel();
+  if(!el('buy').hidden){el('start').click();return}
+  if(!el('go').hidden)el('saved').focus();
+  else if(!el('recovery').hidden)el('input').focus();
+ };
+ syncPreviews();
+
  run(check);
 })();
