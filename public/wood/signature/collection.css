@@ -45,3 +45,8 @@
  .signature h1{font-size:clamp(41px,10.2vw,58px)}
 }
 @media print{.sig-actions button,.sig-links{display:none}.sig-piece{break-inside:avoid}}
+.sig-trio{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:38px}
+.sig-trio .sig-piece{display:flex;flex-direction:column}
+.sig-trio .sig-actions{margin-top:auto;padding-top:8px}
+@media(min-width:701px) and (max-width:1030px){.sig-trio{gap:18px}.sig-trio .sig-actions{gap:7px}.sig-trio .sig-actions>*{font-size:13px;padding-inline:10px}.sig-trio .sig-piece small{font-size:10px;letter-spacing:.09em}}
+@media(max-width:700px){.sig-trio{grid-template-columns:1fr;margin-bottom:32px}}
