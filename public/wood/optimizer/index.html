@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Try the lumber optimizer · Wood Studio Pro</title>
+<meta name="description" content="Plan the cuts for a compact 2×4 workbench. Change the width, stock length and blade kerf to see board count, offcuts and cost.">
+<meta property="og:image" content="https://andrewboehner.com/wood/shop-bench.jpg">
+<link rel="stylesheet" href="/wood/optimizer/layout.css">
+<script defer src="/wood/optimizer/workbench.js"></script></head><body class="lo-page"><header><a href="/wood/">Wood plans</a><a href="/wood/pro/">Wood Studio Pro · $2</a></header><main><section id="optimizer" class="lo" aria-labelledby="lo-title">
+<div class="lo-head"><div><small>Interactive demo · Compact workbench</small>
+<h1 id="lo-title">How many boards do I need?</h1>
+<p>Slide the width to replan the 2×4 frame. Compare stock lengths and enter your local price. The plywood top and shelf are separate.</p></div><img src="/wood/shop-bench.jpg" width="480" height="360" alt="Compact workbench with a lower shelf"></div>
+<div class="lo-form">
+<label class="lo-wide"><span>Bench width · <output id="lo-size" for="lo-width">48″</output></span><input type="range" min="36" max="72" step="1" value="48" id="lo-width"></label>
+<label>Board length<select id="lo-stock"><option value="96">8 ft · 96″</option><option value="120">10 ft · 120″</option><option value="144">12 ft · 144″</option></select></label>
+<label>Saw kerf<select id="lo-kerf"><option value="125">⅛″</option><option value="94">0.094″</option><option value="63">0.063″</option><option value="0">None</option></select></label>
+<label>$/board · sample<input id="lo-rate" type="number" inputmode="decimal" min="0" step="0.01" value="6.00"></label>
+</div>
+<div class="lo-legend"><span><i class="lo-a"></i>A · Long rails</span><span><i class="lo-b"></i>B · Cross rails</span><span><i class="lo-c"></i>C · Legs</span><span><i class="lo-left"></i>Offcut</span></div>
+<div id="lo-result"><noscript>Enable JavaScript to adjust the cut plan.</noscript></div>
+<p>Cut from left to right. Each length is a finished part. Kerf is the material the blade removes. Start with straight, square ends. Only the 48″ width matches the <a href="/wood/workbench/">free guide</a>.</p>
+<div class="lo-foot"><p>Use your own cut list or resize any of the 15 Pro projects. The offline optimizer also lays out sheet goods.</p><a class="lo-action" href="/wood/pro/#access">Get Pro for $2 once →</a></div>
+</section>
+</main></body></html>

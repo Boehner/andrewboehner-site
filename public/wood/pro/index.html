@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/wood/pro/pro.css">
 <script defer src="/wood/pro/pro.js"></script>
 <link rel="stylesheet" href="/wood/signature/collection.css">
+<link rel="stylesheet" href="/wood/optimizer/layout.css">
+<script defer src="/wood/optimizer/workbench.js"></script>
 </head>
 <body>
 <header><a class="brand" href="/wood/">Wood plans</a><div class="sig-links"><a href="/wood/signature/">Signature Collection</a><a href="/wood/">← 3 free plans</a></div></header>
@@ -20,13 +22,13 @@
 <small>Wood Studio Pro</small>
 <h1>Fifteen furniture plans<br>you can resize</h1>
 <figure class="featured-piece"><img src="/wood/previews/arcadia.webp" width="1536" height="1024" alt="Walnut sideboard with fine gold arches on four doors" fetchpriority="high"><figcaption>Arcadia sideboard</figcaption></figure>
-<p>Every plan includes a shopping list, measured cuts and illustrated steps. Open “How parts join” in each guide to see where to drill and how the pieces fasten together. Sora, Solstice, Arcadia and Atelier also include sheet layouts and a project budget worksheet. Resize in the desktop 3D editor and export CSV or OBJ files.</p>
-<div class="links"><a href="#plans">See all 15 plans ↓</a><a class="demo" href="/wood/pro/demo.mp4">Watch the 15-second demo</a></div>
+<p>Every plan includes a shopping list, measured cuts and illustrated steps. Open “How parts join” in each guide to see where to drill and how the pieces fasten together. Sora, Solstice, Arcadia and Atelier also include sheet layouts and a project budget worksheet. Resize in 3D, plan board and sheet cuts, estimate wood costs and export CSV or OBJ files.</p>
+<div class="links"><a href="#optimizer">Try the lumber optimizer ↓</a><a href="#plans">See all 15 plans ↓</a><a class="demo" href="/wood/pro/demo.mp4">Watch the 15-second demo</a></div>
 </div>
 <div class="panel" id="access" tabindex="-1">
 <small id="eyebrow">One-time purchase</small>
 <h2 id="heading">$2 <span>USD</span></h2>
-<p id="offer">All fifteen guides, the 3D editor and future plans. No subscription.</p>
+<p id="offer">All fifteen guides, the 3D editor, lumber optimizer and future plans. No subscription.</p>
 <p role="status" id="msg">Checking access… This can take a minute.</p>
 <noscript>Enable JavaScript to buy or restore your plans.</noscript>
 <div id="buy" hidden><button class="action" id="start">Get Wood Studio Pro · $2</button>
@@ -49,8 +51,8 @@
 <button data-file="wallshelf.pdf">Wall shelf PDF</button>
 <button data-file="console.pdf">Console table PDF</button>
 <button data-file="cubby.pdf">Storage cubes PDF</button>
-<button data-file="studio.html">3D editor</button>
-<p class="fine">Extract the ZIP and open studio.html in a desktop browser.</p>
+<button data-file="studio.html">3D editor + lumber optimizer</button>
+<p class="fine">Extract the ZIP and open studio.html in a browser. Choose Optimize lumber to plan cuts and stock costs.</p>
 </div>
 <div id="save" hidden>
 <h3>Save your recovery code</h3>
@@ -74,6 +76,21 @@
 <button id="forget" hidden>Clear this tab</button>
 </div>
 </div>
+<section id="optimizer" class="lo" aria-labelledby="lo-title">
+<div class="lo-head"><div><small>Interactive demo · Compact workbench</small>
+<h2 id="lo-title">How many boards do I need?</h2>
+<p>Slide the width to replan the 2×4 frame. Compare stock lengths and enter your local price. The plywood top and shelf are separate.</p></div><img src="/wood/shop-bench.jpg" width="480" height="360" alt="Compact workbench with a lower shelf"></div>
+<div class="lo-form">
+<label class="lo-wide"><span>Bench width · <output id="lo-size" for="lo-width">48″</output></span><input type="range" min="36" max="72" step="1" value="48" id="lo-width"></label>
+<label>Board length<select id="lo-stock"><option value="96">8 ft · 96″</option><option value="120">10 ft · 120″</option><option value="144">12 ft · 144″</option></select></label>
+<label>Saw kerf<select id="lo-kerf"><option value="125">⅛″</option><option value="94">0.094″</option><option value="63">0.063″</option><option value="0">None</option></select></label>
+<label>$/board · sample<input id="lo-rate" type="number" inputmode="decimal" min="0" step="0.01" value="6.00"></label>
+</div>
+<div class="lo-legend"><span><i class="lo-a"></i>A · Long rails</span><span><i class="lo-b"></i>B · Cross rails</span><span><i class="lo-c"></i>C · Legs</span><span><i class="lo-left"></i>Offcut</span></div>
+<div id="lo-result"><noscript>Enable JavaScript to adjust the cut plan.</noscript></div>
+<p>Cut from left to right. Each length is a finished part. Kerf is the material the blade removes. Start with straight, square ends. Only the 48″ width matches the <a href="/wood/workbench/">free guide</a>.</p>
+<div class="lo-foot"><p>Use your own cut list or resize any of the 15 Pro projects. The offline optimizer also lays out sheet goods.</p><a class="lo-action" href="#access">Get Pro for $2 once →</a></div>
+</section>
 <section id="plans" aria-labelledby="collection">
 <div class="section-head"><h2 id="collection">Inside the collection</h2><span>Design renderings · Width × depth × height</span></div>
 <p class="preview-note">Select an image to enlarge it. Preview the first assembly step for each plan below. Finishes and details may vary. Use the plans for construction.</p>
